@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f2f5c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Raymond Billing">
+<title>Raymond Expo Sale – Billing</title>
+<style>
+:root{--bg:#f3efe6;--sf:#fff;--tx:#1b2233;--mu:#6b7285;--ac:#1f2f5c;--ac2:#b08a3e;--bd:#d9d3c4;--rd:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161f;--sf:#1b2130;--tx:#eceae3;--mu:#9aa1b2;--ac:#8fa6e6;--ac2:#d3ae5c;--bd:#2e3548;--rd:#ff8a80}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 "Segoe UI",system-ui,Arial,sans-serif}
+header{padding:16px 20px;border-bottom:2px solid var(--ac2);background:var(--ac);color:#fff}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}nav{display:flex;gap:6px}nav button{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}nav button.on{background:#fff;color:#1f2f5c}header h1{margin:0;font:600 24px Georgia,"Times New Roman",serif;letter-spacing:.5px}
+header p{margin:2px 0 0;opacity:.8;font-size:13px}
+main{display:grid;grid-template-columns:1fr 400px;gap:16px;padding:16px;max-width:1200px;margin:auto}
+@media (max-width:860px){main{grid-template-columns:1fr}}
+.tools{display:flex;gap:8px;margin-bottom:12px}
+.tools input{flex:1}
+input{font:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;min-width:0}
+input:focus,button:focus-visible{outline:2px solid var(--ac2);outline-offset:1px}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:8px;padding:8px 12px}
+button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.item{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:10px;cursor:pointer;user-select:none;transition:transform .08s,border-color .15s}
+.item:hover{border-color:var(--ac2)}
+.item:active{transform:scale(.97)}
+.item b{display:block;font-weight:600;margin-bottom:8px}
+.item label{display:flex;align-items:center;gap:4px;color:var(--mu);font-size:13px}
+.item input{width:100%;padding:5px 6px}
+.item.hit{border-color:var(--ac2);background:color-mix(in srgb,var(--ac2) 18%,var(--sf))}
+.badge{float:right;background:var(--ac);color:#fff;border-radius:10px;padding:0 7px;font-size:12px}
+.bill{background:#fff;color:#1b2233;border:1px solid var(--bd);border-radius:10px;padding:16px;position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}
+@media (max-width:860px){.bill{position:static;max-height:none}}
+.bill h2{margin:0;text-align:center;font:700 20px Georgia,serif}
+.bill .sub{text-align:center;color:#6b7285;font-size:12px;margin-bottom:10px}
+.meta{display:flex;justify-content:space-between;font-size:13px;margin:6px 0;gap:8px}
+.cust{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.cust input{background:#fff;color:#1b2233;border-color:#d9d3c4}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;border-bottom:2px solid #1b2233;padding:4px 2px}
+td{padding:5px 2px;border-bottom:1px dashed #d9d3c4;vertical-align:middle}
+.r{text-align:right}
+.q{display:inline-flex;align-items:center;gap:4px}
+.q button{padding:0 7px;line-height:20px;border-radius:6px;background:#fff;color:#1b2233;border-color:#d9d3c4}
+.x{color:#b3261e;background:none;border:none;padding:0 4px}
+.tot{margin-top:8px;font-size:14px}
+.tot div{display:flex;justify-content:space-between;align-items:center;padding:2px 0}
+.tot .g{font:700 18px Georgia,serif;border-top:2px solid #1b2233;margin-top:4px;padding-top:6px}
+.tot input{width:80px;text-align:right;padding:3px 6px;background:#fff;color:#1b2233;border-color:#d9d3c4}
+.empty{text-align:center;color:#6b7285;padding:18px 0}
+.foot{text-align:center;font-size:12px;color:#6b7285;margin-top:12px;display:none}
+.acts{display:flex;gap:8px;margin-top:12px}
+.acts button{flex:1}
+.pay{display:flex;gap:14px;align-items:center;margin:6px 0;font-size:14px}.pay label{display:flex;gap:4px;align-items:center;cursor:pointer}.pt{display:none}
+#reportWrap{display:none;max-width:1200px;margin:auto;padding:16px}body.rep main{display:none}body.rep #reportWrap{display:block}
+.rep-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.card,.pnl{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:12px}.pnl{margin-bottom:14px;overflow-x:auto}.pnl h3{margin:0 0 8px;font-size:16px}
+.card span{display:block;color:var(--mu);font-size:13px}.card b{font:700 22px Georgia,serif}
+.pnl th{border-bottom-color:var(--tx)}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media (max-width:860px){.two{grid-template-columns:1fr}}
+@media print{
+ html:root:root{--bg:#fff;--sf:#fff;--tx:#000;--mu:#444;--bd:#999}
+ .pay{display:none!important}.pt{display:block;font-size:13px;margin:4px 0;font-weight:600}
+ #reportWrap{padding:0}.card{break-inside:avoid}
+ body{background:#fff}
+ header,.left,.acts,.q button,.x,.noprint{display:none!important}
+ main{display:block;padding:0}
+ .bill{border:none;position:static;max-height:none;overflow:visible;padding:0}
+ .foot{display:block}
+ .cust input,.tot input{border:none;padding:0;font:inherit}
+ .tot input{width:auto}
+ .qty-n{font-weight:600}
+}
+</style>
+</head>
+<body>
+<header><div><h1>Raymond Expo Sale</h1><p>Billing counter – item par tap karein, bill ban jayega</p></div><nav><button id="tabBill" class="on">Billing</button><button id="tabRep">Daily Report</button></nav></header>
+<main>
+<section class="left">
+ <div class="tools">
+  <input id="search" type="search" placeholder="Item search karein…" aria-label="Search item">
+  <button id="addCustom">+ Naya item</button>
+ </div>
+ <div class="grid" id="grid"></div>
+</section>
+<section class="bill" id="bill" aria-label="Bill">
+ <h2>Raymond Expo Sale</h2>
+ <div class="sub">Tax Invoice / Cash Memo</div>
+ <div class="meta"><span>Bill No: <b id="billNo">1</b></span><span id="dt"></span></div>
+ <div class="cust"><input id="cname" placeholder="Customer ka naam"><input id="cphone" placeholder="Phone" inputmode="tel"></div>
+ <div class="pay"><b>Payment:</b><label><input type="radio" name="pm" value="Cash" checked> Cash</label><label><input type="radio" name="pm" value="Online"> Online</label></div>
+ <div class="pt" id="pmText"></div>
+ <table>
+  <thead><tr><th>Item</th><th class="r">Rate</th><th class="r">Qty</th><th class="r">Amount</th><th class="noprint"></th></tr></thead>
+  <tbody id="rows"></tbody>
+ </table>
+ <div class="empty" id="empty">Abhi koi item add nahi hua</div>
+ <div class="tot">
+  <div><span>Total items</span><span id="cnt">0</span></div>
+  <div><span>Subtotal</span><span id="sub">₹0</span></div>
+  <div><span>Discount (₹)</span><input id="disc" type="number" min="0" value="0" inputmode="numeric"></div>
+  <div class="g"><span>Grand Total</span><span id="grand">₹0</span></div>
+ </div>
+ <div class="foot">Dhanyavaad! Phir padhariye – Raymond Expo Sale</div>
+ <div class="acts">
+  <button id="clear">Clear</button>
+  <button id="saveOnly">Save</button><button class="pri" id="print">Save &amp; Print</button>
+ </div>
+</section>
+</main>
+<section id="reportWrap">
+ <div class="rep-top noprint"><label>Date: <input id="rdate" type="date"></label><button class="pri" id="rprint">Print Report</button></div>
+ <h2 id="rtitle" style="font-family:Georgia,serif;margin:0 0 10px"></h2>
+ <div class="cards" id="rcards"></div>
+ <div class="two">
+  <div class="pnl"><h3>Item-wise sale</h3><div id="ritems"></div></div>
+  <div class="pnl"><h3>Bills of the day</h3><div id="rbills"></div></div>
+ </div>
+ <div class="pnl noprint"><h3>Sab dinon ka summary (row par click karein)</h3><div id="rdays"></div></div>
+</section>
+<script>
+const DEFAULT_ITEMS=[["Shirt",900],["T-Shirt",550],["Trouser",1000],["Jeans",1200],["Formals",1000],["Blazer",1250],["Suit",1750],["Jodhpuri",0],["Sherwani",0],["Kurta Pajama",1000],["Modi Jacket",0],["Sweatshirt",0],["Sweater",0],["Blanket",0],["Towel",0],["Belt",500],["Next Look Shirt",0],["Bedsheet",0],["Shorts",0],["Vest",0],["Trunk",0],["Track Pant",0],["V Top",0],["V Bottom",0]];
+let items=[],cart={},billNo=1;
+const $=id=>document.getElementById(id);
+const fmt=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+function load(){
+ try{const s=JSON.parse(localStorage.getItem("res_items2")||"null");if(Array.isArray(s)&&s.length)items=s}catch(e){}
+ if(!items.length)items=DEFAULT_ITEMS.map(([n,p])=>({n,p}));
+if(!items.some(x=>x.n==="Suit"))items.splice(5,0,{n:"Suit",p:1750});
+items.forEach(x=>{if(x.n==="Blazer"&&!x.p)x.p=1250});
+ try{billNo=parseInt(localStorage.getItem("res_bill")||"1",10)||1}catch(e){}
+}
+function save(){try{localStorage.setItem("res_items2",JSON.stringify(items))}catch(e){}}
+function renderGrid(){
+ const q=$("search").value.trim().toLowerCase();
+ $("grid").innerHTML="";
+ items.forEach((it,i)=>{
+  if(q&&!it.n.toLowerCase().includes(q))return;
+  const d=document.createElement("div");d.className="item";d.dataset.i=i;
+  const c=cart[i]?`<span class="badge">${cart[i]}</span>`:"";
+  d.innerHTML=`<b>${it.n}${c}</b><label>₹ <input type="number" min="0" value="${it.p||""}" placeholder="Price" inputmode="numeric" aria-label="Price of ${it.n}"></label>`;
+  const inp=d.querySelector("input");
+  inp.onclick=e=>e.stopPropagation();
+  inp.oninput=()=>{items[i].p=parseFloat(inp.value)||0;save();renderBill()};
+  d.onclick=()=>{
+   if(!items[i].p){inp.focus();return}
+   cart[i]=(cart[i]||0)+1;d.classList.add("hit");renderBill();renderGrid()
+  };
+  $("grid").appendChild(d);
+ });
+}
+function renderBill(){
+ const rows=$("rows");rows.innerHTML="";let sub=0,cnt=0;
+ Object.keys(cart).forEach(k=>{
+  const it=items[k],q=cart[k];if(!it)return;
+  const a=it.p*q;sub+=a;cnt+=q;
+  const tr=document.createElement("tr");
+  tr.innerHTML=`<td>${it.n}</td><td class="r">${fmt(it.p)}</td><td class="r"><span class="q"><button data-a="m" data-k="${k}" aria-label="Kam karein">−</button><span class="qty-n">${q}</span><button data-a="p" data-k="${k}" aria-label="Badhayein">+</button></span></td><td class="r">${fmt(a)}</td><td class="noprint"><button class="x" data-a="d" data-k="${k}" aria-label="Hataiye">✕</button></td>`;
+  rows.appendChild(tr);
+ });
+ const disc=Math.min(parseFloat($("disc").value)||0,sub);
+ $("empty").style.display=cnt?"none":"block";
+ $("cnt").textContent=cnt;$("sub").textContent=fmt(sub);$("grand").textContent=fmt(sub-disc);
+ const gi=$("grid").querySelectorAll(".item");
+}
+$("rows").onclick=e=>{
+ const b=e.target.closest("button");if(!b)return;
+ const k=b.dataset.k,a=b.dataset.a;
+ if(a==="p")cart[k]++;
+ else if(a==="m"){cart[k]--;if(cart[k]<=0)delete cart[k]}
+ else delete cart[k];
+ renderBill();renderGrid();
+};
+$("disc").oninput=renderBill;
+$("search").oninput=renderGrid;
+$("addCustom").onclick=()=>{
+ const n=prompt("Naye item ka naam:");if(!n||!n.trim())return;
+ items.push({n:n.trim(),p:0});save();renderGrid();
+};
+let saved=false,sales=[];
+function resetBill(){cart={};saved=false;$("disc").value=0;$("cname").value="";$("cphone").value="";document.querySelector("input[name=pm][value=Cash]").checked=true;$("billNo").textContent=billNo;setDt();renderBill();renderGrid()}
+$("clear").onclick=resetBill;
+const today=()=>new Date().toLocaleDateString("en-CA");
+function setDt(){$("dt").textContent=new Date().toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"})}
+function loadSales(){try{const s=JSON.parse(localStorage.getItem("res_sales")||"[]");if(Array.isArray(s))sales=s}catch(e){}}
+function persist(){try{localStorage.setItem("res_sales",JSON.stringify(sales))}catch(e){}}
+const mode=()=>document.querySelector("input[name=pm]:checked").value;
+function saveSale(){
+ if(!Object.keys(cart).length){alert("Pehle kuch item add karein.");return false}
+ if(saved)return true;
+ let sub=0;const list=Object.keys(cart).map(k=>{const it=items[k];sub+=it.p*cart[k];return{n:it.n,p:it.p,q:cart[k]}});
+ const disc=Math.min(parseFloat($("disc").value)||0,sub);
+ sales.push({no:billNo,ts:Date.now(),date:today(),mode:mode(),cust:$("cname").value.trim(),disc,total:sub-disc,items:list});
+ persist();billNo++;try{localStorage.setItem("res_bill",String(billNo))}catch(e){}
+ saved=true;return true;
+}
+$("saveOnly").onclick=()=>{if(saveSale())resetBill()};
+$("print").onclick=()=>{
+ $("pmText").textContent="Payment: "+mode();
+ if(!saveSale())return;
+ window.print();
+};
+window.onafterprint=()=>{if(saved&&!document.body.classList.contains("rep"))resetBill()};
+function renderReport(){
+ const d=$("rdate").value||today();
+ const day=sales.filter(s=>s.date===d);
+ let cash=0,onl=0,tq=0,ga=0,dc=0;const iq={};
+ day.forEach(s=>{if(s.mode==="Cash")cash+=s.total;else onl+=s.total;dc+=s.disc||0;s.items.forEach(i=>{tq+=i.q;ga+=i.p*i.q;const o=iq[i.n]=iq[i.n]||{q:0,a:0};o.q+=i.q;o.a+=i.p*i.q})});
+ $("rtitle").textContent="Raymond Expo Sale – Report: "+new Date(d+"T00:00").toLocaleDateString("en-IN",{dateStyle:"long"});
+ const card=(l,v)=>`<div class="card"><span>${l}</span><b>${v}</b></div>`;
+ $("rcards").innerHTML=card("Total bills",day.length)+card("Items sold",tq)+card("Cash collected",fmt(cash))+card("Online received",fmt(onl))+card("Total sale",fmt(cash+onl));
+ const names=Object.keys(iq).sort((a,b)=>iq[b].q-iq[a].q);
+ $("ritems").innerHTML=names.length?`<table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Amount</th></tr></thead><tbody>${names.map(n=>`<tr><td>${n}</td><td class="r">${iq[n].q}</td><td class="r">${fmt(iq[n].a)}</td></tr>`).join("")}<tr><td><b>Total</b></td><td class="r"><b>${tq}</b></td><td class="r"><b>${fmt(ga)}</b></td></tr><tr><td>Discount</td><td></td><td class="r">− ${fmt(dc)}</td></tr><tr><td><b>Net sale</b></td><td></td><td class="r"><b>${fmt(cash+onl)}</b></td></tr></tbody></table>`:'<div class="empty">Is din koi sale nahi hui</div>';
+ $("rbills").innerHTML=day.length?`<table><thead><tr><th>Bill</th><th>Time</th><th>Mode</th><th class="r">Amount</th><th class="noprint"></th></tr></thead><tbody>${day.map(s=>`<tr><td>${s.no}</td><td>${new Date(s.ts).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})}</td><td>${s.mode}</td><td class="r">${fmt(s.total)}</td><td class="noprint"><button class="x" data-del="${s.ts}" aria-label="Bill delete">✕</button></td></tr>`).join("")}</tbody></table>`:'<div class="empty">Koi bill nahi</div>';
+ const by={};sales.forEach(s=>{const o=by[s.date]=by[s.date]||{b:0,c:0,o:0,q:0};o.b++;if(s.mode==="Cash")o.c+=s.total;else o.o+=s.total;s.items.forEach(i=>o.q+=i.q)});
+ const ds=Object.keys(by).sort().reverse();
+ $("rdays").innerHTML=ds.length?`<table><thead><tr><th>Date</th><th class="r">Bills</th><th class="r">Items</th><th class="r">Cash</th><th class="r">Online</th><th class="r">Total</th></tr></thead><tbody>${ds.map(k=>{const o=by[k];return`<tr data-d="${k}" style="cursor:pointer"><td>${k}</td><td class="r">${o.b}</td><td class="r">${o.q}</td><td class="r">${fmt(o.c)}</td><td class="r">${fmt(o.o)}</td><td class="r"><b>${fmt(o.c+o.o)}</b></td></tr>`}).join("")}</tbody></table>`:'<div class="empty">Abhi tak koi sale save nahi hui</div>';
+}
+$("rbills").onclick=e=>{const b=e.target.closest("[data-del]");if(!b||!confirm("Ye bill delete karein?"))return;sales=sales.filter(s=>String(s.ts)!==b.dataset.del);persist();renderReport()};
+$("rdays").onclick=e=>{const r=e.target.closest("[data-d]");if(r){$("rdate").value=r.dataset.d;renderReport()}};
+$("rdate").onchange=renderReport;
+$("rprint").onclick=()=>window.print();
+function view(r){document.body.classList.toggle("rep",r);$("tabBill").classList.toggle("on",!r);$("tabRep").classList.toggle("on",r);if(r){if(!$("rdate").value)$("rdate").value=today();renderReport()}}
+$("tabBill").onclick=()=>view(false);$("tabRep").onclick=()=>view(true);
+load();
+$("billNo").textContent=billNo;
+setDt();loadSales();$("rdate").value=today();
+renderGrid();renderBill();
+</script>
+</body>
+</html>
